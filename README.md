@@ -12,9 +12,9 @@ There is no build step, framework or package manager. Edit a file, commit, push,
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole page: hero, Why VSC, verse, Pillars, Activities, Join, footer. |
+| `index.html` | The whole page: hero, The idea, What we do, "Is it for me?" checklist, Why the name, Join, footer. |
 | `assets/css/style.css` | All styles. Brand colours and fonts are CSS variables at the top (`:root`). |
-| `assets/js/main.js` | Mobile menu, scroll-reveal animations, the Self → Samaj → Rashtra ring highlight, footer year. The page works without it. |
+| `assets/js/main.js` | Mobile menu, scroll-reveal animations, the "Is it for me?" checklist (nothing is stored or sent), footer year. The page works without it. |
 | `assets/img/` | Logos and icons (see below). |
 | `404.html` | Shown by GitHub Pages for any missing URL. |
 | `favicon.ico` | Browser tab icon. |
@@ -35,7 +35,7 @@ Search `index.html` for `TODO` and `soon`:
 1. **Join section**: the "Instagram" and "Write to us" buttons are placeholders (`<span class="btn ... is-soon">`).
    Replace each with a real link, for example
    `<a class="btn btn--ink" href="https://instagram.com/HANDLE">Instagram</a>`.
-2. **Hero sticker** ("Full site coming soon") and the note under Activities ("Event calendar, photos and sign-ups are landing here soon"). Remove or reword them once there is real content.
+2. **"What we do" note** ("Event calendar, photos and sign-ups are landing here soon"). Replace it with real events or photos when you have them.
 3. **Footer**: "This site is a work in progress."
 4. If the site ever moves to a different address (a custom domain, or a repository not named `vsc-iitr.github.io`),
    update the absolute URLs in the `<head>` of `index.html` (`canonical`, `og:url`, `og:image`).
@@ -45,13 +45,17 @@ Search `index.html` for `TODO` and `soon`:
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `--saffron` | `#F57C1F` | Logo orange: fills, accents, text on dark backgrounds |
-| `--saffron-deep` | `#C2570A` | Large saffron text on cream (readable contrast) |
-| `--saffron-text` | `#A84A06` | Small saffron text on cream |
-| `--ink` | `#1E1719` | Text, outlines, dark sections |
-| `--paper` | `#FBF6EE` | Page background |
+| `--orange` | `#F77F1E` | Logo saffron: primary accent, buttons, stickers |
+| `--blue` | `#2E5BFF` | Secondary accent (marquee, tags, cards) |
+| `--yellow` | `#FFD43B` | Highlights and stickers |
+| `--green` | `#2BC48A` | Small accents (checkboxes, status dot) |
+| `--ink` | `#111015` | Text, 2px outlines, hard shadows, dark cards |
+| `--bg` | `#FBFBF8` | Page background (graph-paper grid in some sections) |
 
-Fonts (Google Fonts): **Poppins** (headings and body; matches the logo wordmark), **Instrument Serif** italic (accent words), **Tiro Devanagari Sanskrit** (Sanskrit and Hindi text).
+Style: bold type, 2px black outlines with hard offset shadows, slightly tilted "sticker" labels, and hand-written notes.
+Colours are CSS variables at the top of `assets/css/style.css`; change them there.
+
+Fonts (Google Fonts): **Bricolage Grotesque** (headings), **Inter** (body text), **Caveat** (hand-written notes).
 
 ## Preview locally
 
@@ -65,5 +69,5 @@ then open http://localhost:8000.
 
 ## Content source
 
-The text paraphrases the VSC charter (vision, mission, objectives and activities).
-The verse is Katha Upanishad 1.3.14, *uttiṣṭhata jāgrata prāpya varān nibodhata*, in the rendering associated with Swami Vivekananda: "Arise, awake, and stop not till the goal is reached."
+The text paraphrases the VSC charter (vision, mission, objectives, activities and team structure).
+The "Why the name?" section uses three well-known facts about Swami Vivekananda: his 1893 address in Chicago (he was born on 12 January 1863, so he was 30), and India's observance of his birthday, 12 January, as National Youth Day.

@@ -20,7 +20,7 @@
   links.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
-  // Reveal sections as they scroll into view
+  // Reveal blocks as they scroll into view
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -36,23 +36,31 @@
     revealEls.forEach((el) => el.classList.add('is-in'));
   }
 
-  // "Self → Samaj → Rashtra": highlight the matching ring
-  const circles = document.querySelector('[data-circles]');
-  const stepList = document.querySelector('[data-steps]');
-  if (circles && stepList) {
-    const steps = stepList.querySelectorAll('[data-step]');
-    const activate = (li) => {
-      circles.dataset.active = li.dataset.step;
-      steps.forEach((s) => s.classList.toggle('is-active', s === li));
+  // "This is for you if…" checklist. Nothing is stored or sent anywhere.
+  const checks = document.querySelector('[data-checks]');
+  if (checks) {
+    const buttons = checks.querySelectorAll('button');
+    const countEl = document.querySelector('[data-count]');
+    const verdictEl = document.querySelector('[data-verdict]');
+    const bars = document.querySelectorAll('.meter__bar i');
+    const verdicts = [
+      'Go on, be honest.',
+      'Okay, we see you.',
+      'Sounds like you’d fit right in.',
+      'You’re basically one of us already.',
+      'Seriously, come say hi.',
+      'You should probably be running this.'
+    ];
+    const update = () => {
+      const n = checks.querySelectorAll('[aria-pressed="true"]').length;
+      countEl.textContent = n;
+      verdictEl.textContent = verdicts[n];
+      bars.forEach((b, i) => b.classList.toggle('on', i < n));
     };
-    steps.forEach((li) => {
-      li.addEventListener('mouseenter', () => activate(li));
-      li.addEventListener('click', () => activate(li));
-    });
-    stepList.addEventListener('mouseleave', () => {
-      delete circles.dataset.active;
-      steps.forEach((s) => s.classList.remove('is-active'));
-    });
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('aria-pressed') !== 'true'));
+      update();
+    }));
   }
 
   // Footer year
